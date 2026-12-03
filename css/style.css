@@ -156,3 +156,7 @@ section { margin-top: 4rem; }
 .timeline li { display: grid; gap: 0.25rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
 .timeline b { font-family: var(--mono); color: var(--accent); }
 @media (min-width: 48rem) { .timeline li { grid-template-columns: 8rem 1fr; } }
+
+/* Stick man animation */
+.hero-anim { display: block; margin-top: 3rem; max-width: 40rem; }
+.hero-anim img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); }
