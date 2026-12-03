@@ -26,6 +26,10 @@
     var dot = document.createElement('div');
     dot.className = 'cursor';
     dot.setAttribute('aria-hidden', 'true');
+    // Bent pole planted at the pointer, with a tiny vaulter on top
+    dot.innerHTML = '<svg viewBox="0 0 64 64"><path d="M8 60 Q 14 24 50 14" fill="none" stroke="#ff6b4a" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="8" cy="60" r="3" fill="#ff6b4a"/><circle cx="52" cy="8" r="5" fill="#ff6b4a"/>' +
+      '<path d="M50 14 L44 22 M50 14 L58 18" stroke="#ff6b4a" stroke-width="2.5" stroke-linecap="round"/></svg>';
     document.body.appendChild(dot);
     document.documentElement.classList.add('has-cursor');
     document.addEventListener('mousemove', function (e) {
@@ -33,6 +37,8 @@
       dot.classList.add('on');
       dot.classList.toggle('big', !!e.target.closest('a, button, .card'));
     });
+    document.addEventListener('mousedown', function () { dot.classList.add('down'); });
+    document.addEventListener('mouseup', function () { dot.classList.remove('down'); });
     document.addEventListener('mouseleave', function () { dot.classList.remove('on'); });
   }
 })();

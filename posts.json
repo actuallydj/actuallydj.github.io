@@ -1,14 +1,38 @@
 [
   {
-    "title": "[[ First note title ]]",
-    "date": "2026-01-01",
-    "summary": "[[ One-sentence summary of the note. ]]",
-    "body": ["[[ First paragraph. ]]", "[[ Second paragraph. ]]"]
+    "title": "I accidentally cleared the Eiffel Tower",
+    "date": "2026-10-14",
+    "summary": "A routine Tuesday warm-up in Paris got slightly out of hand.",
+    "body": [
+      "I only wanted to test a new pole. Forty-one seconds later I was waving at confused pigeons somewhere above the second floor.",
+      "The landing was fine. A baguette cart was involved. Nobody was hurt, and the baker now sells a 'Bouncy Special' for 12 euros."
+    ]
   },
   {
-    "title": "[[ Another note ]]",
-    "date": "2025-12-01",
-    "summary": "[[ Another short summary. ]]",
-    "body": ["[[ A paragraph of text. ]]"]
+    "title": "My pole has a name and it is Gerald",
+    "date": "2026-08-02",
+    "summary": "Why I talk to my equipment, and why Gerald talks back.",
+    "body": [
+      "Every great vaulter has a bond with their pole. Mine is carbon fibre, 5.2 metres, and slightly judgmental.",
+      "Before every jump I whisper 'up' and Gerald whispers 'obviously'. We have never lost a final."
+    ]
+  },
+  {
+    "title": "Training on the moon: first impressions",
+    "date": "2026-05-20",
+    "summary": "Low gravity is great for height, terrible for brunch.",
+    "body": [
+      "I cleared 31 metres on my first attempt and then drifted for a while. The crowd, mostly astronauts, loved it.",
+      "Tip for fellow athletes: bring a long rope. And snacks. Moon snacks are mostly dust."
+    ]
+  },
+  {
+    "title": "How I stretch: a 9-hour morning routine",
+    "date": "2026-02-11",
+    "summary": "Step one is waking up at 3 a.m. Step two is a volcano.",
+    "body": [
+      "I begin with a sunrise yoga session on a glacier, then a bounce session on a trampoline suspended from a hot-air balloon.",
+      "By breakfast I have usually cleared a small cloud. Oatmeal is non-negotiable."
+    ]
   }
 ]
