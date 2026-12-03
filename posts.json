@@ -1,0 +1,14 @@
+[
+  {
+    "title": "[[ First note title ]]",
+    "date": "2026-01-01",
+    "summary": "[[ One-sentence summary of the note. ]]",
+    "body": ["[[ First paragraph. ]]", "[[ Second paragraph. ]]"]
+  },
+  {
+    "title": "[[ Another note ]]",
+    "date": "2025-12-01",
+    "summary": "[[ Another short summary. ]]",
+    "body": ["[[ A paragraph of text. ]]"]
+  }
+]
