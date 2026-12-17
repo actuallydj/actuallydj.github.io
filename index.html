@@ -3,52 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DJ Bouncy – Pole Vault Legend</title>
-  <meta name="description" content="DJ Bouncy, the world's most legendary pole vaulter, jumping higher than should be possible.">
+  <title>Jaylen Okafor – Shooting Guard #8</title>
+  <meta name="description" content="Jaylen Splash Okafor, shooting guard. Play the free-throw shooting game.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/game.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="index.html">DJ<span>.</span>Bouncy</a>
+      <a class="logo" href="index.html">Splash<span>.</span>8</a>
       <nav class="site-nav" aria-label="Main">
         <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Jumps</a></li>
-        <li><a href="notes.html">Notes</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="bio.html">Bio</a></li>
+        <li><a href="facts.html">Facts</a></li>
         </ul>
       </nav>
     </div>
   </header>
   <main id="main">
     <div class="wrap">
-    <p class="eyebrow" data-reveal>Pole vaulter · Legend · Probably a rocket</p>
-    <h1 data-reveal>Meet <span class="accent">DJ Bouncy</span></h1>
-    <p class="lead" data-reveal>I don't clear the bar. I clear the stadium, the skyline and the occasional cloud.</p>
-    <p data-reveal>Seven-time world champion, three-time Olympic gold medallist and the only athlete ever to be asked politely by air traffic control to jump lower. Welcome to my world, it's about 9 metres up.</p>
+    <p class="eyebrow" data-reveal>Shooting guard · #8 · Harbor City Tidal</p>
+    <h1 data-reveal>I'm Jaylen <span class="glow">Splash</span> Okafor</h1>
+    <p class="lead" data-reveal>Catch. Set. Splash. Think you can shoot like me? Try it below.</p>
+
+    <section class="game" id="game" aria-labelledby="game-title" data-reveal>
+      <h2 id="game-title" class="eyebrow" style="margin-bottom:0.75rem">Shooting game</h2>
+      <div class="game-frame">
+        <canvas id="court" width="800" height="450" aria-label="Basketball court. A player shoots a ball at a hoop. Hold Space to charge a throw and release to shoot.">
+          Your browser does not support the canvas element.
+        </canvas>
+        <div class="hud">
+          <div class="meter-wrap">
+            <label for="meter">Power</label>
+            <div class="meter" id="meter" role="progressbar" aria-label="Shot power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="meter-fill"></i></div>
+          </div>
+          <div class="stat-row" aria-label="Scoreboard">
+            <div><b id="score">0</b><span>Score</span></div>
+            <div><b id="streak">0</b><span>Streak</span></div>
+            <div><b id="best">0</b><span>Best streak</span></div>
+          </div>
+        </div>
+        <p class="game-help">Hold <kbd>Space</kbd> to charge. Release to shoot. The longer you hold, the stronger the throw. On a phone, press and hold the button below.</p>
+        <p class="game-status" id="status" role="status" aria-live="polite"></p>
+        <button type="button" class="btn" id="hold-btn">Hold to shoot</button>
+      </div>
+      <noscript><p>The game needs JavaScript. Please enable it to play.</p></noscript>
+    </section>
+
     <div class="actions" data-reveal>
-      <a class="btn" href="about.html">About me</a>
-      <a class="btn ghost" href="projects.html">See my jumps</a>
-    </div>
-    <picture class="hero-anim" data-reveal>
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/stickman-still.png">
-      <img src="assets/img/stickman.gif" width="640" height="320" alt="A stick man vaults over a mountain with a coral pole and lands on the other side.">
-    </picture>
-    <div class="stats" data-reveal>
-      <div class="stat"><b>12.84 m</b><span>personal best (officially "a clerical error")</span></div>
-      <div class="stat"><b>7</b><span>world titles</span></div>
-      <div class="stat"><b>1,204</b><span>poles worn out</span></div>
-      <div class="stat"><b>0</b><span>fears of heights</span></div>
+      <a class="btn" href="bio.html">My story</a>
+      <a class="btn ghost" href="facts.html">Random facts</a>
     </div>
     </div>
   </main>
   <footer class="site-footer">
-    <div class="wrap">© <span id="year">2026</span> DJ Bouncy · All content is fictional and wildly exaggerated.</div>
+    <div class="wrap">© <span id="year">2026</span> Jaylen Okafor · A fictional character. Team and league names are invented.</div>
   </footer>
 </body>
 </html>

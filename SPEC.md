@@ -1,158 +1,180 @@
-# Personal Website – SPEC
+# Basketball Player Website – SPEC (v2)
 
-Status: plan only. Nothing is built yet.
+Status: plan only. Replaces the DJ Bouncy pole vault site. Nothing is built yet.
 
 ## 1. Purpose and audience
 
-- **Audience:** friends, family and the general public.
-- **Goal:** introduce the owner (Dirk Joachim) in a personal, memorable way.
+- **Subject:** a fictional professional basketball player, presented as the site owner.
+- **Visitors:** anyone (fans, friends, curious people). No business, press or recruiting focus.
+- **Goal:** an exciting arena-night first impression with a playable shooting game, then a short story and fun facts.
 - **Language:** English only.
-- **Tone:** bold, creative, confident, still friendly. Short sentences, first person.
+- **Content:** realistic, believable placeholders the owner can edit later. Written as `[[ like this ]]` only where the owner must decide something; otherwise plain invented text.
+- **Tone:** confident, energetic, friendly. Short sentences, first person.
 
 ## 2. Hard constraints
 
 - Plain HTML, CSS and JavaScript. No framework, no build step, no package manager.
 - All files live in this folder; `index.html` is the start page.
-- All links and images use **relative paths** (project rule in `CLAUDE.md`).
-- **Must not appear on the site:** home address, phone number. Contact only via email and social links.
-- Not excluded, but not wanted by default: analytics, cookies, trackers. None are planned, so no cookie banner.
-- Hosted as static files on GitHub Pages (repo `Dirk-Joachim.github.io`).
+- All links and images use **relative paths** (`CLAUDE.md` rule).
+- **Must not appear on the site:**
+  - real team or league logos, names or other trademarks (invented team and league names only),
+  - sound of any kind (no audio files, no Web Audio, no autoplay),
+  - tracking, analytics, cookies, external libraries, CDN fonts or any third-party request.
+- No home address, phone number or other private details (carried over from v1).
+- Hosted on GitHub Pages at `https://actuallydj.github.io/`.
 
-## 3. Sitemap (one page per section)
+## 3. Invented profile (placeholder content)
+
+| Field | Value |
+|---|---|
+| Name | Jaylen "Splash" Okafor |
+| Position / number | Shooting guard, #8 |
+| Team | Harbor City Tidal (fictional) |
+| League | Continental Pro League (fictional) |
+| Height / weight | 6 ft 5 in (196 cm) / 195 lb (88 kg) |
+| Born | 1999, Rotterdam-style harbor town (no real address) |
+| Tagline | "Catch. Set. Splash." |
+
+All of this is editable text in the HTML.
+
+## 4. Sitemap
 
 | File | Purpose |
 |---|---|
-| `index.html` | Home: name, tagline, short intro, links to the other pages |
-| `about.html` | Bio, interests, optional photo |
-| `projects.html` | Grid of projects / work |
-| `notes.html` | Blog/notes list, rendered from `posts.json` |
-| `contact.html` | Email and social links |
+| `index.html` | Home: name, tagline, and the shooting game as the hero |
+| `bio.html` | Bio / story: journey, team, career timeline |
+| `facts.html` | Random facts about me |
 
-Every page shares the same header (name/logo + nav) and footer. The current page is marked in the nav (`aria-current="page"`).
+Shared header (logo + nav) and footer on every page; the current page is marked with `aria-current="page"`.
 
-## 4. Content
+## 5. Content
 
-All text is placeholder until the owner fills it in. Placeholders are written as `[[ like this ]]` so they are easy to find with a search.
+### Home (`index.html`)
+- Eyebrow: "Shooting guard · #8".
+- Headline: "I'm Jaylen <accent>Splash</accent> Okafor".
+- Tagline: "Catch. Set. Splash."
+- The **game** (section 6) directly under the headline.
+- Two buttons: "My story" (to `bio.html`), "Random facts" (to `facts.html`).
 
-### Home
-- Headline: `[[ Name or big statement ]]`
-- Tagline: `[[ one line about who I am ]]`
-- Intro: `[[ 2–3 sentences ]]`
-- Buttons: "About me", "See my work"
+### Bio (`bio.html`)
+- 2–3 paragraphs: growing up shooting on a harbor court, the college years, going pro.
+- Career timeline (5–6 entries), e.g. 2015 first club, 2018 college, 2021 draft, 2023 first all-star selection, 2025 league three-point champion. All fictional.
+- Quick profile card with the table from section 3.
 
-### About
-- Short bio: `[[ 2–3 paragraphs ]]`
-- Interests / "things I like": `[[ 4–8 short items ]]`
-- Photo: optional. Image file `assets/img/portrait.jpg` with alt text. If absent, the layout must still look fine.
+### Facts (`facts.html`)
+- A grid of 8–10 short, fun fact cards, e.g. "I warm up with 100 free throws, every day", "I can't whistle", "Pre-game playlist: only instrumental jazz", "I once made 38 threes in a row", "Favorite food: pancakes", "I'm afraid of pigeons".
+- Optional: a "Another fact" button that shows a random fact from the list (plain JS, no network).
 
-### Projects
-Each project card has: title, one-line description, tags, optional link.
-- `[[ Project 1 ]]`, `[[ Project 2 ]]`, `[[ Project 3 ]]`
-- Projects are defined in the HTML (a handful), not loaded dynamically.
+## 6. The shooting game (home page)
 
-### Notes (blog)
-- Posts live in `posts.json`, newest first.
-- Each entry: `title`, `date` (ISO `YYYY-MM-DD`), `summary`, `body` (plain text or a small amount of HTML, paragraphs as an array of strings).
-- `notes.js` fetches `posts.json` and renders a list. Clicking a title expands the post in place (no separate page per post).
-- Example entry shape:
-  ```json
-  { "title": "[[ Title ]]", "date": "2026-01-01", "summary": "[[ ... ]]", "body": ["[[ paragraph ]]"] }
-  ```
-- Fallback: a `<noscript>` message and a friendly error message if the JSON fails to load.
-- Note: `fetch` does not work from `file://`; preview locally with a static server (`python3 -m http.server`).
+### Rules
+- A side-view court drawn on a `<canvas>`: floor, hoop with backboard, rim and net on the right; a player or ball position on the left.
+- **Hold Space** to charge the throw; **release Space** to shoot. The longer the hold, the stronger the throw (higher launch speed).
+- The launch angle is fixed (about 55°). Only power is controlled.
+- A power meter shows the charge, filling from 0 to 100% and capping at 100%.
+- Mouse/touch alternative: press and hold on the canvas (or a visible "Hold to shoot" button), release to shoot. Required for phones.
+- After each shot the ball resets and the player can shoot again.
+- Scoring: a made basket counts 1 point. Show **Score**, **Streak** and **Best streak**.
+- After a make, the hoop distance changes slightly (3 preset positions) so the right power keeps changing.
 
-### Contact
-- Email as a `mailto:` link (placeholder address). No form, no backend.
-- Social/profile links: `[[ GitHub ]]`, `[[ others ]]`. Opened with `rel="noopener"`.
+### Physics
+- Simple ball physics: gravity, launch velocity from power, fixed time step.
+- Collisions with: the rim (two rim points as small circles), the backboard (a vertical wall), and the floor (bounce with damping).
+- A shot counts as a make when the ball center passes downward through the rim opening between the two rim points.
+- A swish (no rim contact) shows "SPLASH!" in the accent color; other makes show "Bucket!"; misses show "Miss".
 
-## 5. Design
+### Controls and accessibility
+- Instructions above the canvas: "Hold Space to charge. Release to shoot."
+- The canvas has a text alternative; score and result are in an `aria-live="polite"` region.
+- Space is ignored while typing in form controls and does not scroll the page while the game has focus.
+- Works with keyboard only (Space) and with touch (press and hold).
+- With `prefers-reduced-motion: reduce`: no screen shake or flashing effects; the game itself still works because it responds to the visitor's input.
+- Best streak is stored in `localStorage` (wrapped in `try/catch`; the game works without it). Not a tracker, and never sent anywhere.
+- No sound.
+
+## 7. Design
 
 ### Direction
-Bold and creative, dark only. Big type, strong contrast, one loud accent colour, generous spacing, asymmetric but readable layouts.
+"Arena night": dark court-side atmosphere, spotlights, glowing neon edges. Bold and energetic.
 
 ### Colour tokens (CSS custom properties on `:root`)
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#0e0e10` | page background |
-| `--surface` | `#18181c` | cards |
-| `--text` | `#f4f1ec` | body text |
-| `--muted` | `#a09c96` | secondary text |
-| `--accent` | `#ff6b4a` | orange/coral accent: links, buttons, highlights |
-| `--accent-ink` | `#140a07` | text on accent backgrounds |
+| `--bg` | `#07080f` | page background (near-black navy) |
+| `--surface` | `#10121e` | cards, game panel |
+| `--text` | `#f2f5ff` | body text |
+| `--muted` | `#9aa3c0` | secondary text |
+| `--cyan` | `#19e3ff` | primary accent: links, power meter, glows |
+| `--pink` | `#ff3ea5` | secondary accent: highlights, buttons, ball trail |
+| `--ink` | `#04060c` | text on bright backgrounds |
 
-Dark only: set `color-scheme: dark`. Body text and accent must meet WCAG AA contrast on `--bg`.
+Dark only (`color-scheme: dark`). Cyan and pink used together as a gradient on the headline accent and buttons; glows via `box-shadow` and `text-shadow`. Body text and accents must meet WCAG AA contrast on `--bg`.
 
 ### Typography
-- System font stacks only (no web fonts, no CDN).
-- Headings: heavy weight, very large, tight line-height, sized with `clamp()`.
-- Body: 1.125rem, line-height about 1.6, max line length about 65ch.
+- System font stacks only. Headings heavy, uppercase or tight, sized with `clamp()`. Numbers (score, stats) in a monospace system stack.
 
 ### Layout
-- Mobile first. Single column on phones, wider grids from about 48rem.
-- Max content width about 70rem, side gutters at least 1rem.
-- Nav collapses to a simple wrapped row on small screens (no JS hamburger needed).
-- Project cards in a responsive CSS grid (`auto-fit, minmax`).
+- Mobile first; single column on phones, two columns from about 48rem where useful.
+- Game canvas scales to the container width (max about 60rem) keeping a fixed aspect ratio (16:9); drawing is scaled for crisp rendering on high-DPI screens.
+- Facts as a responsive `auto-fit` grid of cards that glow cyan or pink on hover.
 
-### Motion and playfulness
-- **Scroll animations:** elements fade/slide in when they enter the viewport (`IntersectionObserver`, class toggle).
-- **Custom cursor:** a coral dot/ring that follows the pointer and grows over links and buttons. Only on devices with a fine pointer (`@media (pointer: fine)`); the native cursor stays on touch devices.
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, disable scroll animations and the custom cursor; content is shown immediately.
-- If JavaScript fails, everything must remain visible and usable (animations are progressive enhancement: hidden state only applied by JS).
+### Motion
+- **Scroll animations:** sections and cards fade/slide in on scroll (`IntersectionObserver`). Off with reduced motion; content is visible without JavaScript.
+- Subtle spotlight glow behind the hero (CSS gradients, static).
 
-## 6. Technical approach
+### Removed from v1
+Custom cursor, stick man GIF, notes/blog (`posts.json`), projects and contact pages.
+
+## 8. Technical approach
 
 ### File layout
 ```
 index.html
-about.html
-projects.html
-notes.html
-contact.html
-posts.json
+bio.html
+facts.html
 css/style.css
-js/main.js        # scroll reveal, custom cursor, current-year in footer
-js/notes.js       # loads and renders posts.json (notes.html only)
-assets/img/       # portrait, project images, favicon
+js/main.js        # scroll reveal, footer year, random fact button
+js/game.js        # the shooting game (index.html only)
+assets/img/favicon.svg
 SPEC.md
 README.md         # existing
 CLAUDE.md         # existing
 ```
+Files to delete when building: `about.html`, `projects.html`, `notes.html`, `contact.html`, `posts.json`, `js/notes.js`, `assets/img/stickman.gif`, `assets/img/stickman-still.png`.
 
 ### Rules
-- One shared `css/style.css`; one shared `js/main.js` loaded with `defer`.
-- Semantic HTML: `header`, `nav`, `main`, `section`, `article`, `footer`; one `h1` per page.
-- Each page has `<title>`, meta description, `viewport` meta, `lang="en"`, favicon.
-- Images have `alt` text, explicit width/height, and `loading="lazy"` below the fold.
-- Accessible: visible focus styles, skip-to-content link, keyboard-usable nav and expandable posts (`<button>` with `aria-expanded`), no information conveyed by colour alone.
-- No third-party requests of any kind.
-- Plain, commented, readable code; no minification.
+- Semantic HTML (`header`, `nav`, `main`, `section`, `article`, `footer`), one `h1` per page, `lang="en"`, page titles like "Jaylen Okafor – Bio", meta descriptions, favicon.
+- Scripts loaded with `defer`. No third-party requests.
+- Game code structure: a small state object, `update(dt)` and `draw()` driven by `requestAnimationFrame`, input handlers for keydown/keyup (Space) and pointer events; the loop pauses when the tab is hidden.
+- Visible focus styles, skip-to-content link, keyboard-usable controls.
+- Plain, commented, unminified code.
 
-## 7. Build plan (for later, after approval)
+## 9. Build plan (after approval)
 
-1. Create `css/style.css` with tokens, base styles, layout, components.
-2. Build `index.html`, then copy the shared header/footer into the other pages.
-3. Fill pages with placeholder content.
-4. Add `js/main.js` (reveal, cursor, footer year).
-5. Add `posts.json` and `js/notes.js`.
-6. Check in a local static server at phone and desktop widths, with keyboard only, and with reduced motion on.
-7. Replace placeholders with real content (owner).
-8. Commit on `main` when asked (no branches in this project).
+1. Delete the old v1 files listed above.
+2. Rewrite `css/style.css` with the new tokens, layout, cards, glows.
+3. Build `index.html` (hero text + game container), `bio.html`, `facts.html` with the shared header/footer.
+4. Write `js/main.js`.
+5. Write `js/game.js`: physics, input, power meter, scoring, drawing.
+6. Test in a local static server (`python3 -m http.server`): game with Space, with touch/pointer, at 360px and desktop widths, keyboard only, reduced motion on; confirm no network requests to other origins.
+7. Commit and push to `main` only when asked.
 
-## 8. Acceptance checklist
+## 10. Acceptance checklist
 
-- [ ] All five pages open and link to each other with relative paths.
-- [ ] No home address or phone number anywhere.
-- [ ] Dark theme only; text contrast passes AA.
-- [ ] Works at 360px width with no horizontal scroll.
-- [ ] Notes load from `posts.json`; error state shown if loading fails.
-- [ ] Animations and custom cursor are off with reduced motion and on touch devices.
-- [ ] No external requests in the browser network tab.
-- [ ] No `[[ placeholder ]]` text left when the owner publishes.
+- [ ] Three pages open and link to each other with relative paths.
+- [ ] Holding Space charges the meter; releasing shoots; stronger hold gives a stronger throw.
+- [ ] Press-and-hold with mouse/touch works the same way; no page scroll while charging.
+- [ ] Balls can score (swish and rim-in), hit the rim/backboard, and bounce on the floor.
+- [ ] Score, streak and best streak update correctly; page still works if `localStorage` is blocked.
+- [ ] No sound, no tracking, no external requests.
+- [ ] No real team or league names or logos.
+- [ ] Dark theme with cyan/pink accents; AA contrast on text.
+- [ ] No horizontal scroll at 360px width.
+- [ ] Scroll animations off with reduced motion; content visible without JavaScript (the game needs JavaScript and shows a `<noscript>` message).
 
-## 9. Open items for the owner
+## 11. Open items for the owner
 
-- Name as displayed, tagline, bio, interests.
-- Project list with links.
-- Email address and social profile links.
-- Whether to include a portrait photo.
-- First notes to publish.
+- Confirm or replace the invented name, number, team and timeline.
+- Provide real photos if wanted (none are planned; the page works without).
+- Any extra facts to add.
+- Game tuning preferences after trying it (difficulty, hoop distances).
